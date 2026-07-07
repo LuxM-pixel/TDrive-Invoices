@@ -549,16 +549,6 @@ padding:0;
 
 </div>
 
-<script>
-
-window.onload=function(){
-
-window.print();
-
-}
-
-</script>
-
 </body>
 
 </html>
@@ -567,9 +557,17 @@ window.print();
 
 win.document.close();
 
+win.onload = function () {
+    win.print();
+
+    win.onafterprint = function () {
+        win.close();
+    };
+};
 }
+
 </script>
-</div>
 
 </body>
+
 </html>
