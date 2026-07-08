@@ -157,7 +157,7 @@ width:100%;
 </div>
 <div class="row">
 <label class="label">رقم الفاتورة</label>
-<input type="text" id="invoice" value="TDR-2026-0001">
+<input type="text" id="invoice" readonly>
 </div>
 
 <div class="row">
@@ -272,6 +272,23 @@ let minute = String(today.getMinutes()).padStart(2,'0');
 
 document.getElementById("time").value =
 hour + ":" + minute;
+
+
+// رقم الفاتورة
+
+let invoiceNumber =
+localStorage.getItem("invoiceNumber");
+
+if(invoiceNumber == null){
+
+invoiceNumber = 1;
+
+
+}
+
+document.getElementById("invoice").value =
+"TDR-" + year + "-" +
+String(invoiceNumber).padStart(4,"0");
 
 calculateTotal();
 
@@ -558,14 +575,25 @@ padding:0;
 win.document.close();
 
 win.onload = function () {
+
     win.print();
 
     win.onafterprint = function () {
+
+        let nextInvoice =
+        parseInt(localStorage.getItem("invoiceNumber") || 1);
+
+        localStorage.setItem(
+            "invoiceNumber",
+            nextInvoice + 1
+        );
+
         win.close();
+
     };
+
 };
 }
-
 </script>
 
 </body>
